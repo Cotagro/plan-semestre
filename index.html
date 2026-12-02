@@ -204,12 +204,14 @@ html,body{margin:0}
     <img class="logo lt" src="logo.png" alt="INACAP">
     <img class="logo dk" src="logo-dark.png" alt="INACAP">
     <h1>Plan de arranque del semestre</h1>
-    <p>Área Gastronomía · Escuela de Turismo y Hospitalidad · Sede Maipú. Escriba su correo y le llegará un enlace para entrar; no hay contraseña que recordar.</p>
+    <p>Área Gastronomía · Escuela de Turismo y Hospitalidad · Sede Maipú. Ingrese con el correo y la contraseña que le entregó la coordinación.</p>
     <form id="loginform">
       <div class="field" style="gap:9px">
-        <label for="email">Correo institucional</label>
-        <input id="email" type="email" required autocomplete="email" placeholder="nombre@inacap.cl">
-        <button class="btn primary" type="submit" id="sendlink">Enviarme el enlace</button>
+        <label for="email">Correo</label>
+        <input id="email" type="email" required autocomplete="username" placeholder="nombre@inacap.cl">
+        <label for="pass" style="margin-top:6px">Contraseña</label>
+        <input id="pass" type="password" required autocomplete="current-password" placeholder="Su contraseña">
+        <button class="btn primary" type="submit" id="entrar" style="margin-top:4px">Entrar</button>
       </div>
     </form>
     <div class="msg" id="gatemsg" hidden></div>

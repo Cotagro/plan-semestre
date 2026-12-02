@@ -60,16 +60,25 @@
     $("loginform").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var correo = $("email").value.trim().toLowerCase();
-      if (!correo) return;
-      $("sendlink").disabled = true;
-      gateMsg("Enviando el enlace…");
-      sb.auth.signInWithOtp({
-        email: correo,
-        options: { emailRedirectTo: location.href.split("#")[0] }
-      }).then(function (r) {
-        $("sendlink").disabled = false;
-        if (r.error) { gateMsg("No se pudo enviar el enlace: " + r.error.message, "bad"); return; }
-        gateMsg("Listo. Revise su correo y abra el enlace desde este mismo dispositivo. Puede tardar un par de minutos.", "good");
+      var clave = $("pass").value;
+      if (!correo || !clave) return;
+      $("entrar").disabled = true;
+      gateMsg("Entrando…");
+      sb.auth.signInWithPassword({ email: correo, password: clave }).then(function (r) {
+        $("entrar").disabled = false;
+        if (r.error) {
+          var m = (r.error.message || "").toLowerCase();
+          if (m.indexOf("invalid login") >= 0 || m.indexOf("credentials") >= 0) {
+            gateMsg("Correo o contraseña incorrectos. Revise que el correo esté bien escrito.", "bad");
+          } else if (m.indexOf("not confirmed") >= 0) {
+            gateMsg("Esta cuenta todavía no está confirmada. Avise a la coordinación.", "bad");
+          } else {
+            gateMsg("No se pudo entrar: " + r.error.message, "bad");
+          }
+          return;
+        }
+        gateMsg("");
+        $("pass").value = "";
       });
     });
 
