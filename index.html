@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plan de arranque del semestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Identidad INACAP: rojo de marca como único acento, grises fríos, cantos rectos, sin sombras. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F5F6; --line:#D8DBDE; --line-soft:#ECEEF0;
+  --fg:#1E1E1E; --fg-muted:#636A70; --brand:#FF1D25; --brand-ink:#FFFFFF;
+  --a-aca:#1B4F8A; --a-per:#0F6E63; --a-inf:#8A5A00; --a-bod:#3F6B1E; --a-com:#5B3E8E;
+  --ok:#2E7D32; --warn:#B26A00; --danger:#D32029;
+  --font-ui:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Barlow Condensed","Barlow",system-ui,sans-serif;
+  --dw:28px; --sidew:262px; --r:3px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121416; --surface:#1A1D1F; --surface-2:#22262A; --line:#343A3F; --line-soft:#262B2F;
+  --fg:#ECEEF0; --fg-muted:#99A1A8; --brand:#FF3B42; --brand-ink:#FFFFFF;
+  --a-aca:#5B9BD5; --a-per:#35A396; --a-inf:#D3A233; --a-bod:#7CB55B; --a-com:#9C7BD1;
+  --ok:#5FB265; --warn:#D9A13C; --danger:#F05A5A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121416; --surface:#1A1D1F; --surface-2:#22262A; --line:#343A3F; --line-soft:#262B2F;
+  --fg:#ECEEF0; --fg-muted:#99A1A8; --brand:#FF3B42; --brand-ink:#FFFFFF;
+  --a-aca:#5B9BD5; --a-per:#35A396; --a-inf:#D3A233; --a-bod:#7CB55B; --a-com:#9C7BD1;
+  --ok:#5FB265; --warn:#D9A13C; --danger:#F05A5A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:14.5px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+.shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---- cabecera institucional ---- */
+.masthead{border-bottom:3px solid var(--brand);background:var(--surface)}
+.masthead-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px 12px}
+.logo{height:34px;width:auto;flex:none}
+.logo.dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo.lt{display:none}:root:not([data-theme="light"]) .logo.dk{display:block}}
+:root[data-theme="dark"] .logo.lt{display:none}
+:root[data-theme="dark"] .logo.dk{display:block}
+.unit{display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line);padding-left:16px;min-width:0}
+.unit strong{font-family:var(--font-head);font-size:19px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.unit span{font-size:12px;color:var(--fg-muted)}
+
+/* ---- barra de trabajo ---- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:11px}
+.brand{display:flex;flex-direction:column;gap:1px;margin-right:auto;min-width:0}
+.brand h1{font-family:var(--font-head);font-size:22px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.brand p{margin:0;font-size:12px;color:var(--fg-muted);font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line)}
+.stat{display:flex;flex-direction:column;gap:0;padding:4px 13px;border-right:1px solid var(--line);min-width:74px}
+.stat:last-child{border-right:0}
+.stat b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat span{font-family:var(--font-head);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--fg-muted)}
+.stat.hi b{color:var(--danger)}
+.dot{width:8px;height:8px;flex:none}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.btn.primary:hover{filter:brightness(.92)}
+.btn.ghost{background:transparent;font-size:12.5px;padding:7px 10px;color:var(--fg-muted);border-color:transparent}
+.btn.ghost:hover{border-color:var(--line)}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.bar:focus-visible,.card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-block:12px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tab{border:0;background:var(--surface);padding:7px 16px;cursor:pointer;color:var(--fg-muted);font-family:var(--font-head);font-size:14px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;border-right:1px solid var(--line)}
+.tab:last-child{border-right:0}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--fg-muted)}
+.chip[aria-pressed="true"]{color:var(--fg);border-color:var(--fg-muted);font-weight:500}
+.chip[aria-pressed="false"]{opacity:.4}
+.notice{margin:10px 0;padding:9px 13px;border-left:3px solid var(--brand);background:var(--surface-2);color:var(--fg);font-size:12.5px}
+
+/* ---- cronograma ---- */
+.tlwrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);margin-block:2px 20px}
+.tl{min-width:max-content}
+.tlhead{display:flex;position:sticky;top:0;z-index:6;background:var(--surface);border-bottom:2px solid var(--fg)}
+.corner{width:var(--sidew);flex:none;position:sticky;left:0;z-index:7;background:var(--surface);border-right:1px solid var(--line);display:flex;align-items:flex-end;padding:8px 12px;font-family:var(--font-head);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted);font-weight:600}
+.cal{flex:none}
+.months{display:flex}
+.month{font-family:var(--font-head);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);padding:6px 0 4px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.days{display:flex}
+.day{width:var(--dw);flex:none;text-align:center;padding:3px 0 4px;font-size:9.5px;line-height:1.2;color:var(--fg-muted);font-variant-numeric:tabular-nums}
+.day b{display:block;font-size:11px;font-weight:600;color:var(--fg)}
+.day.we{background:var(--surface-2)}
+.day.today b{background:var(--brand);color:var(--brand-ink)}
+.tlbody{position:relative}
+.row{display:flex;border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:0}
+.rowname{width:var(--sidew);flex:none;position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);padding:9px 12px;display:flex;align-items:center;gap:10px;min-width:0}
+.rowname .stripe{width:4px;height:20px;flex:none}
+.rowname span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.track{position:relative;height:44px;flex:none;
+  background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--dw)*4),var(--surface-2) calc(var(--dw)*4),var(--surface-2) calc(var(--dw)*6),transparent calc(var(--dw)*6),transparent calc(var(--dw)*7)),
+  repeating-linear-gradient(to right,var(--line-soft) 0,var(--line-soft) 1px,transparent 1px,transparent var(--dw))}
+.bar{position:absolute;top:10px;height:24px;border-radius:var(--r);display:flex;align-items:center;padding:0 9px;color:#fff;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;cursor:grab;border:0;touch-action:none}
+.bar.done{opacity:.4}
+.bar.drag{cursor:grabbing;outline:2px solid var(--fg);outline-offset:1px}
+.grip{position:absolute;top:0;width:8px;height:100%;cursor:ew-resize}
+.grip.l{left:0}.grip.r{right:0}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--brand);z-index:4;pointer-events:none}
+
+/* ---- tablero ---- */
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;margin-block:2px 20px;overflow-x:auto}
+.col{background:var(--surface-2);border:1px solid var(--line);padding:9px;min-width:220px;display:flex;flex-direction:column;gap:8px}
+.col.over{border-color:var(--brand)}
+.colhead{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-head);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);font-weight:600;padding:2px 2px 6px;border-bottom:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0;padding:10px 11px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--fg-muted)}
+.card h3{font-size:13.5px;font-weight:600;line-height:1.3}
+.cardmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums}
+.tag{padding:1px 6px;font-family:var(--font-head);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:#fff}
+.late{color:var(--danger);font-weight:600}
+
+/* ---- panel ---- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:3px solid var(--brand);z-index:41;display:flex;flex-direction:column}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.panelhead h2{font-family:var(--font-head);font-size:17px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.panelbody{padding:16px;display:flex;flex-direction:column;gap:13px;overflow-y:auto}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:var(--font-head);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--fg-muted);font-weight:600}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+.field textarea{min-height:76px;resize:vertical;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panelfoot{margin-top:auto;display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line)}
+.btn.danger{color:var(--danger)}
+
+.empty{position:sticky;left:0;width:min(100vw,860px);padding:44px 20px;text-align:center;color:var(--fg-muted)}
+.empty h2{font-family:var(--font-head);font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);margin-bottom:6px}
+.foot{color:var(--fg-muted);font-size:12.5px;padding-bottom:26px;line-height:1.6;border-top:1px solid var(--line-soft);padding-top:12px}
+
+@media (max-width:760px){
+  :root{--dw:17px;--sidew:150px}
+  .brand h1{font-size:19px}
+  .unit strong{font-size:17px}
+  .logo{height:28px}
+}
+
+/* ---- impresión: una hoja horizontal con el cronograma completo ---- */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  :root{--dw:8.8px;--sidew:215px;color-scheme:light}
+  body{background:#fff;color:#000;font-size:9.5pt}
+  .shell{padding:0}
+  .topbar{position:static;border-bottom:1px solid #999}
+  .controls,.foot,.notice,#overlay,.gate,#add,#print,#ics,#logout,.stats{display:none!important}
+  .masthead{border-bottom:2px solid #FF1D25}
+  #view-board{display:none!important}
+  #view-crono{display:block!important}
+  .tlwrap{overflow:visible;border:1px solid #999}
+  .tl{min-width:0}
+  .tlhead{position:static}
+  .corner,.rowname{position:static;background:#fff}
+  .row{break-inside:avoid}
+  .day b{display:none}
+  .day.mon b{display:block;font-size:7pt}
+  .day span{display:none}
+  .day{padding:2px 0}
+  .rowname{padding:7px 9px}
+  .rowname span{white-space:normal;overflow:visible;text-overflow:clip;font-size:8.5pt;line-height:1.25}
+  .corner{font-size:8pt}
+  .bar{font-size:7.5pt;padding:0 5px;height:20px;top:8px}
+  .month{font-size:9pt;letter-spacing:.1em}
+  .bar{color:#fff;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .day.we,.track,.month,.day.today b,.rowname .stripe{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .printdate{display:block!important;font-size:9pt;color:#444;padding:6px 0 2px}
+}
+.printdate{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- acceso ---- */
+html,body{margin:0}
+.gate{min-height:100svh;display:grid;place-items:center;padding:24px}
+.gatecard{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand);padding:26px;display:flex;flex-direction:column;gap:14px}
+.gatecard .logo{height:30px;margin-bottom:2px}
+.gatecard h1{font-family:var(--font-head);font-size:21px;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.gatecard p{margin:0;color:var(--fg-muted);line-height:1.55}
+.gatecard input{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;width:100%}
+.msg{font-size:13px;line-height:1.5;padding:9px 12px;border-left:3px solid var(--line);background:var(--surface-2)}
+.msg.bad{border-left-color:var(--danger);color:var(--danger)}
+.msg.good{border-left-color:var(--ok);color:var(--ok)}
+</style>
+</head>
+<body>
+
+<!-- pantalla de acceso -->
+<div class="gate" id="gate">
+  <div class="gatecard">
+    <img class="logo lt" src="logo.png" alt="INACAP">
+    <img class="logo dk" src="logo-dark.png" alt="INACAP">
+    <h1>Plan de arranque del semestre</h1>
+    <p>Área Gastronomía · Escuela de Turismo y Hospitalidad · Sede Maipú. Escriba su correo y le llegará un enlace para entrar; no hay contraseña que recordar.</p>
+    <form id="loginform">
+      <div class="field" style="gap:9px">
+        <label for="email">Correo institucional</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="nombre@inacap.cl">
+        <button class="btn primary" type="submit" id="sendlink">Enviarme el enlace</button>
+      </div>
+    </form>
+    <div class="msg" id="gatemsg" hidden></div>
+  </div>
+</div>
+
+<!-- aplicación -->
+<div class="shell" id="app" hidden>
+  <header class="masthead"><div class="masthead-in">
+    <img class="logo lt" src="logo.png" alt="INACAP">
+    <img class="logo dk" src="logo-dark.png" alt="INACAP">
+    <div class="unit">
+      <strong>Área Gastronomía</strong>
+      <span>Escuela de Turismo y Hospitalidad · Sede Maipú</span>
+    </div>
+  </div></header>
+
+  <div class="topbar"><div class="topbar-in">
+    <div class="brand">
+      <h1>Plan de arranque del semestre</h1>
+      <p>1 de diciembre de 2026 al 7 de febrero de 2027</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button class="btn primary" id="add">Nueva tarea</button>
+    <button class="btn" id="print">Imprimir</button>
+    <button class="btn" id="ics">Agenda .ics</button>
+    <button class="btn ghost" id="logout">Salir</button>
+  </div></div>
+
+  <div class="controls">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-crono" role="tab" aria-selected="true">Cronograma</button>
+      <button class="tab" id="tab-board" role="tab" aria-selected="false">Tablero</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <p class="printdate" id="printdate"></p>
+
+  <div id="view-crono">
+    <div class="tlwrap"><div class="tl">
+      <div class="tlhead"><div class="corner">Tarea</div><div class="cal"><div class="months" id="months"></div><div class="days" id="days"></div></div></div>
+      <div class="tlbody" id="tlbody"></div>
+    </div></div>
+  </div>
+
+  <div id="view-board" hidden><div class="board" id="board"></div></div>
+
+  <p class="foot">Arrastre una barra para mover la tarea completa, o tire de sus extremos para cambiar el inicio o el término. En el tablero, arrastre una tarjeta a otra columna para cambiar su estado. Los cambios se guardan solos y el resto del equipo los ve al instante. «Imprimir» saca el cronograma completo en una hoja horizontal. «Agenda .ics» descarga las tareas visibles como eventos de calendario para importarlas en Outlook o Teams.</p>
+</div>
+
+<div id="overlay" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <div class="panelhead"><h2 id="ptitle">Tarea</h2><button class="btn" id="close">Cerrar</button></div>
+    <div class="panelbody">
+      <div class="field"><label for="f-titulo">Tarea</label><input id="f-titulo" type="text" autocomplete="off"></div>
+      <div class="two">
+        <div class="field"><label for="f-area">Área</label><select id="f-area"></select></div>
+        <div class="field"><label for="f-estado">Estado</label><select id="f-estado"></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-inicio">Inicio</label><input id="f-inicio" type="date"></div>
+        <div class="field"><label for="f-termino">Término</label><input id="f-termino" type="date"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-resp">Responsable</label><input id="f-resp" type="text" autocomplete="off" placeholder="Sin asignar"></div>
+        <div class="field"><label for="f-prio">Prioridad</label><select id="f-prio"></select></div>
+      </div>
+      <div class="field"><label for="f-notas">Notas</label><textarea id="f-notas"></textarea></div>
+    </div>
+    <div class="panelfoot"><button class="btn primary" id="save">Guardar</button><button class="btn danger" id="del">Eliminar</button></div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
